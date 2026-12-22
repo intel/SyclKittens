@@ -34,6 +34,10 @@ static double rel_l2(const std::vector<float> &got, const std::vector<double> &r
 int main(int argc, char **argv) {
     const int iters  = argc > 1 ? std::atoi(argv[1]) : 100;
     const int warmup = argc > 2 ? std::atoi(argv[2]) : 10;
+    if (iters <= 0) {
+        std::fprintf(stderr, "iters must be a positive integer\n");
+        return 1;
+    }
     constexpr int B = 1, N = 256, H = ATTN_H, HKV = ATTN_H_KV, D = ATTN_D;
     constexpr int GROUP = H / HKV;
     static_assert(N % BLOCK_N == 0, "N must be a multiple of BLOCK_N");

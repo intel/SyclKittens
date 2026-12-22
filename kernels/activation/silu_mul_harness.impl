@@ -24,6 +24,10 @@ static float from_bits(uint16_t b) { return static_cast<float>(sycl::bit_cast<bf
 int main(int argc, char **argv) {
     const int iters  = argc > 1 ? std::atoi(argv[1]) : 100;
     const int warmup = argc > 2 ? std::atoi(argv[2]) : 10;
+    if (iters <= 0) {
+        std::fprintf(stderr, "iters must be a positive integer\n");
+        return 1;
+    }
     constexpr int INTER = 14336;
 
     sycl::queue queue{sycl::gpu_selector_v, sycl::property::queue::in_order{}};

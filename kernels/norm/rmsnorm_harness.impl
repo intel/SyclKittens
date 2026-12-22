@@ -101,6 +101,10 @@ static bool run_case(sycl::queue &q, int T, int iters, int warmup) {
 int main(int argc, char **argv) {
     const int iters  = argc > 1 ? std::atoi(argv[1]) : 100;
     const int warmup = argc > 2 ? std::atoi(argv[2]) : 10;
+    if (iters <= 0) {
+        std::fprintf(stderr, "iters must be a positive integer\n");
+        return 1;
+    }
 
     sycl::queue q{sycl::gpu_selector_v, sycl::property::queue::in_order{}};
     std::printf("Device: %s  (iters=%d warmup=%d)\n",

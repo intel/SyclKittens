@@ -23,6 +23,10 @@ static float lcg_uniform(uint32_t &state) {
 int main(int argc, char **argv) {
     const int iters  = argc > 1 ? std::atoi(argv[1]) : 100;
     const int warmup = argc > 2 ? std::atoi(argv[2]) : 10;
+    if (iters <= 0) {
+        std::fprintf(stderr, "iters must be a positive integer\n");
+        return 1;
+    }
 
     sycl::queue queue{sycl::gpu_selector_v, sycl::property::queue::in_order{}};
     std::printf("Device: %s\n",
