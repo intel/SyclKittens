@@ -170,8 +170,8 @@ struct gl {
     }
     template<int axis> inline size_t stride() const {
         static_assert(axis==0 || axis==1 || axis==2 || axis==3, "Axis must be 0, 1, 2, or 3.");
-        if      constexpr (axis==0) { return depth()*rows()*cols(); }
-        else if constexpr (axis==1) { return rows()*cols(); }
+        if      constexpr (axis==0) { return size_t(depth())*rows()*cols(); }
+        else if constexpr (axis==1) { return size_t(rows())*cols(); }
         else if constexpr (axis==2) { return cols(); }
         else if constexpr (axis==3) { return 1; }
     }
