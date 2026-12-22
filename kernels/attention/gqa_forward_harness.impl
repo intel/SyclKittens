@@ -25,6 +25,10 @@ static float lcg_uniform(uint32_t &state) {
 int main(int argc, char **argv) {
     const int iters  = argc > 1 ? std::atoi(argv[1]) : 100;
     const int warmup = argc > 2 ? std::atoi(argv[2]) : 10;
+    if (iters <= 0) {
+        std::fprintf(stderr, "iters must be a positive integer\n");
+        return 1;
+    }
     constexpr int B = 1, N = 4096, H = ATTN_H, HKV = ATTN_H_KV, D = ATTN_D;
     constexpr int GROUP = H / HKV;
 

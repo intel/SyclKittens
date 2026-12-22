@@ -53,16 +53,19 @@ int main() {
     // Contiguous first-N tiles to match the XCCL baseline hardware set.
     std::vector<sycl::device> sel(gpus.begin(), gpus.begin() + n_gpus);
     std::vector<std::string> uuid_strs(n_gpus);
-    for (int i = 0; i < n_gpus; i++) {
-        std::string us;
-        try {
+    std::vector<int> pvc_of;
+    try {
+        for (int i = 0; i < n_gpus; i++) {
             auto uu = sel[i].get_info<sycl::ext::intel::info::device::uuid>();
             char b[4];
-            for (auto by : uu) { snprintf(b, sizeof(b), "%02x", (unsigned)by); us += b; }
-        } catch (...) { us = "?"; }
-        uuid_strs[i] = us;
+            for (auto by : uu) { snprintf(b, sizeof(b), "%02x", (unsigned)by); uuid_strs[i] += b; }
+        }
+        pvc_of = kittens::topo::group_pvc(uuid_strs);
+    } catch (const std::exception &e) {
+        // The PVC grouping cannot be derived without the device UUIDs.
+        std::cerr << "Cannot determine the PVC topology: " << e.what() << std::endl;
+        return 1;
     }
-    auto pvc_of = kittens::topo::group_pvc(uuid_strs);
     int npvc = 0; for (int p : pvc_of) npvc = std::max(npvc, p + 1);
     std::vector<std::vector<int>> tiles(npvc);
     for (int t = 0; t < n_gpus; t++) tiles[pvc_of[t]].push_back(t);
